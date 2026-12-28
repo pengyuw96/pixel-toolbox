@@ -15,6 +15,25 @@
 
 安装后由用户自行启动并授权 Shizuku。不要同时用多个 IMS 工具自动写入运营商配置。注入可能短暂切换飞行模式、影响网络和通话；部分底层选项是否可用取决于系统、SELinux、运营商及调制解调器。请在明确选择要修改的选项后自行操作，勿盲目重置。此版本已在 Pixel 10 Pro（Android 17/API 37）实机验证冷启动、Shizuku 组件注册、配置读取与回显协议；并未完成所有运营商/基带写入功能的逐项硬件验证。
 
+### Test matrix / 实测环境
+
+| Device | Codename | OS / SDK | Build | Security patch |
+| :--- | :--- | :--- | :--- | :--- |
+| Google Pixel 10 Pro | blazer | Android 17 / API 37 | CP4A.261205.008.B3 | 2026-12-05 |
+
+| Build notes | Verified configuration |
+| :--- | :--- |
+| Upstream baseline | `2f81303e4828a3d88bbc8d17dd854cd10c5ebbd2` |
+| Version | `1.1.7-m3-fix2` (versionCode 10) |
+| Toolchain | JDK 21, Gradle 8.13, AGP 8.2.0, compile SDK 34 |
+| Signature | Local debug APK, APK Signature Scheme v2 |
+| Application ID | `com.example.pixeltoolbox.m3` |
+| APK SHA-256 | `88a82e20638e56a590a9ef221b1d110235c78692f67205dc4c41b10f84a11ff1` |
+
+**Verified:** ADB installation and cold launch on the above device; in-place upgrade preserving Shizuku authorization and data; all three instrumentation components registered; two observed successful CarrierConfig reads (82 ms and 12 ms); five simulated cleanup tests (legacy, UID, both signatures, service error, missing method).
+
+**Scope:** Other devices, builds and OS versions have not been verified. The above does not establish end-to-end operation of every carrier or baseband write function.
+
 ### 从源码构建
 
 需要 JDK 17 或 21、Android SDK Platform 34（含 Build Tools）、网络访问 Google Maven、Maven Central、Gradle Plugin Portal 和 JitPack。配置 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 或在本机生成不纳入 Git 的 `local.properties`：
