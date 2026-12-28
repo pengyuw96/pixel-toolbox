@@ -291,8 +291,7 @@ class CarrierConfigInstrumentation : Instrumentation() {
             }
         } finally {
             try {
-                val stopMethod = am.javaClass.getMethod("stopDelegateShellPermissionIdentity")
-                stopMethod.invoke(am)
+                ShellDelegate.stop(am)
                 log("  overrideConfig: stopDelegateShellPermissionIdentity OK")
             } catch (t: Throwable) {
                 log("  overrideConfig: stopDelegateShellPermissionIdentity threw ${t.javaClass.simpleName}: ${t.message}")

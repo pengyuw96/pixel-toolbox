@@ -88,8 +88,7 @@ class ConfigReaderInstrumentation : Instrumentation() {
                     }
                 }
 
-                val getConfigMethod = cm.javaClass.getMethod("getConfig", Int::class.javaPrimitiveType)
-                val config = getConfigMethod.invoke(cm, subId) as PersistableBundle
+                val config = cm.getConfigForSubId(subId) ?: error("Carrier configuration unavailable")
 
                 // 5G Network
                 val nrArray: IntArray? = config.getIntArray(CarrierConfigManager.KEY_CARRIER_NR_AVAILABILITIES_INT_ARRAY)
@@ -117,7 +116,7 @@ class ConfigReaderInstrumentation : Instrumentation() {
 
                 results.putBoolean(KEY_RESULT, true)
             } finally {
-                am.javaClass.getMethod("stopDelegateShellPermissionIdentity").invoke(am)
+                ShellDelegate.stop(am)
             }
         } catch (t: Throwable) {
             results.putBoolean(KEY_RESULT, false)

@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -114,7 +115,7 @@ fun SignalDashboard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
@@ -137,18 +138,10 @@ fun SignalDashboard(
                                         Text(
                                             carrierName,
                                             style = MaterialTheme.typography.bodyMedium,
-                                            color = if (isSelected) Color.White else iOSLabel
+                                            color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else iOSLabel
                                         )
                                     },
-                                    colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = iOSBlue,
-                                        containerColor = Color.Transparent
-                                    ),
-                                    border = FilterChipDefaults.filterChipBorder(
-                                        borderColor = if (isSelected) iOSBlue else iOSSeparator,
-                                        selectedBorderColor = iOSBlue
-                                    ),
-                                    shape = RoundedCornerShape(12.dp)
+                                    colors = FilterChipDefaults.filterChipColors()
                                 )
                             }
                         }
@@ -161,7 +154,7 @@ fun SignalDashboard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 ImsInjectionCard(selectedSubId = selectedSubId, coroutineScope = coroutineScope, context = context, addLog = addLog)
@@ -199,7 +192,7 @@ fun SignalDashboard(
 fun GroupLabel(title: String) {
     Text(
         text = title,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+        style = MaterialTheme.typography.titleSmall,
         color = iOSBlue,
         modifier = Modifier.padding(top = 10.dp, bottom = 4.dp)
     )
@@ -212,37 +205,17 @@ fun FeatureToggle(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.labelLarge,
-                color = iOSLabel,
-                maxLines = 1,
-                softWrap = false,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-            )
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = iOSSecondaryLabel,
-                maxLines = 1,
-                softWrap = false,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-            )
-        }
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = iOSGreen)
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(subtitle) },
+        trailingContent = { Switch(checked, onCheckedChange = null) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier.fillMaxWidth().toggleable(
+            value = checked,
+            role = androidx.compose.ui.semantics.Role.Switch,
+            onValueChange = onCheckedChange
         )
-    }
+    )
 }
 
 @Composable
@@ -273,7 +246,7 @@ fun ImsInjectionCard(
     // 进入时通过 Shizuku 回读系统当前 CarrierConfig 与 setprop 状态
     LaunchedEffect(selectedSubId) {
         val carrierStates = withContext(Dispatchers.IO) {
-            runCatching { com.example.pixeltoolbox.shizuku.ShizukuUtils.readCarrierConfigStates(context) }.getOrDefault(emptyMap())
+            runCatching { com.example.pixeltoolbox.shizuku.ShizukuUtils.readCarrierConfigStates(context, selectedSubId) }.getOrDefault(emptyMap())
         }
         volte = carrierStates["volte"] ?: false
         vilte = carrierStates["vilte"] ?: false
@@ -334,7 +307,7 @@ fun ImsInjectionCard(
         // ===== 一键还原官方默认设置（含清理残留）=====
         iOSButton(
             modifier = Modifier.fillMaxWidth(),
-            backgroundColor = iOSRed,
+            backgroundColor = MaterialTheme.colorScheme.errorContainer,
             onClick = {
                 volte = false; vilte = false; ut = false; vowifi = false
                 nr5g = false; vonr = false; crossSim = false
@@ -359,7 +332,7 @@ fun ImsInjectionCard(
                 }
             }
         ) {
-            Text("一键还原官方默认设置（清理残留）", color = Color.White, style = MaterialTheme.typography.bodyLarge)
+            Text("恢复默认设置并清理残留", style = MaterialTheme.typography.bodyLarge)
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -402,7 +375,7 @@ fun ImsInjectionCard(
                 }
             }
         ) {
-            Text("一键注入以上配置", color = Color.White, style = MaterialTheme.typography.bodyLarge)
+            Text("应用以上配置", style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -414,7 +387,7 @@ fun CarrierHeaderCard(signalMetrics: SignalMetrics) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
             modifier = Modifier
@@ -487,7 +460,7 @@ fun SubscriptionSpeedCard(networkMetrics: NetworkMetrics) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Row(
             modifier = Modifier
@@ -564,7 +537,7 @@ fun DeviceAndSignalGaugeCard(signalMetrics: SignalMetrics, deviceMetrics: Device
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(
@@ -750,7 +723,7 @@ fun CarrierAggregationCard(signalMetrics: SignalMetrics) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             // 头部标题栏与状态 Badge
@@ -1437,7 +1410,7 @@ fun TrafficAndUptimeCard(trafficMetrics: TrafficMetrics, systemMetrics: SystemMe
                             }
                         }
                     ) {
-                        Text("识别剩余流量 🔍", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        Text("识别剩余流量 🔍", style = MaterialTheme.typography.labelLarge)
                     }
 
                     if (smsParsedCandidates.isNotEmpty()) {
@@ -1585,7 +1558,7 @@ fun TrafficAndUptimeCard(trafficMetrics: TrafficMetrics, systemMetrics: SystemMe
                             }
                         }
                     ) {
-                        Text("保存流量配置 💾", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        Text("保存流量配置 💾", style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -1598,7 +1571,7 @@ fun TrafficAndUptimeCard(trafficMetrics: TrafficMetrics, systemMetrics: SystemMe
             .clickable { showTrafficDialog = true },
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = iOSCardBackground),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             // Header

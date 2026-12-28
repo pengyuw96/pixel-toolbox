@@ -223,8 +223,8 @@ fun WifiFixScreen(
 
         // Bottom Actions
         Surface(
-            color = Color.White,
-            shadowElevation = 12.dp,
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 3.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -289,9 +289,9 @@ fun WifiFixScreen(
                     modifier = Modifier.weight(1f).height(50.dp)
                 ) {
                     if (isApplying) {
-                        CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        CircularProgressIndicator(color = androidx.compose.material3.LocalContentColor.current, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     } else {
-                        Text("应用该配置", color = Color.White, fontWeight = FontWeight.SemiBold)
+                        Text("应用该配置", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

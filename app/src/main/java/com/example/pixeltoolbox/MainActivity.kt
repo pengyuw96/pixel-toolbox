@@ -418,62 +418,34 @@ fun PixelToolboxApp(batTemp: Float, batVolt: Int, batteryStatus: Int, batCurrent
     } else {
     Scaffold(
         bottomBar = {
-            NavigationBar(
-                containerColor = iOSCardBackground,
-                tonalElevation = 0.dp,
-                contentColor = iOSBlue
-            ) {
+            NavigationBar {
                 NavigationBarItem(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
                     icon = { Icon(Icons.Filled.SignalCellularAlt, contentDescription = "信号") },
                     label = { Text("信号", style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (selectedTab == 0) FontWeight.SemiBold else FontWeight.Normal)) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = iOSBlue,
-                        selectedTextColor = iOSBlue,
-                        unselectedIconColor = iOSNavUnselected,
-                        unselectedTextColor = iOSNavUnselected,
-                        indicatorColor = iOSBlue.copy(alpha = 0.1f)
-                    )
+                    colors = NavigationBarItemDefaults.colors()
                 )
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
                     icon = { Icon(Icons.Filled.Settings, contentDescription = "系统") },
                     label = { Text("系统", style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (selectedTab == 1) FontWeight.SemiBold else FontWeight.Normal)) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = iOSBlue,
-                        selectedTextColor = iOSBlue,
-                        unselectedIconColor = iOSNavUnselected,
-                        unselectedTextColor = iOSNavUnselected,
-                        indicatorColor = iOSBlue.copy(alpha = 0.1f)
-                    )
+                    colors = NavigationBarItemDefaults.colors()
                 )
                 NavigationBarItem(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
                     icon = { Icon(Icons.Filled.Build, contentDescription = "工具") },
                     label = { Text("工具", style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (selectedTab == 2) FontWeight.SemiBold else FontWeight.Normal)) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = iOSBlue,
-                        selectedTextColor = iOSBlue,
-                        unselectedIconColor = iOSNavUnselected,
-                        unselectedTextColor = iOSNavUnselected,
-                        indicatorColor = iOSBlue.copy(alpha = 0.1f)
-                    )
+                    colors = NavigationBarItemDefaults.colors()
                 )
                 NavigationBarItem(
                     selected = selectedTab == 3,
                     onClick = { selectedTab = 3 },
                     icon = { Icon(Icons.Filled.Info, contentDescription = "关于") },
                     label = { Text("关于", style = MaterialTheme.typography.labelSmall.copy(fontWeight = if (selectedTab == 3) FontWeight.SemiBold else FontWeight.Normal)) },
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = iOSBlue,
-                        selectedTextColor = iOSBlue,
-                        unselectedIconColor = iOSNavUnselected,
-                        unselectedTextColor = iOSNavUnselected,
-                        indicatorColor = iOSBlue.copy(alpha = 0.1f)
-                    )
+                    colors = NavigationBarItemDefaults.colors()
                 )
             }
         }
@@ -557,7 +529,7 @@ fun ShizukuAuthCard(hasShizuku: Boolean, updateShizuku: (Boolean) -> Unit) {
                         updateShizuku(ShizukuUtils.hasShizukuPermission())
                     }
                 ) {
-                    Text(if (hasShizuku) "重新获取" else "获取权限", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                    Text(if (hasShizuku) "重新获取" else "获取权限", style = MaterialTheme.typography.labelLarge)
                 }
             }
         }

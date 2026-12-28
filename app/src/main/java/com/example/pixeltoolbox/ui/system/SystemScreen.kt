@@ -259,7 +259,7 @@ fun SystemScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("清理后台", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                        Text("清理后台", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.titleMedium)
                     }
                 }
                 // 按钮 2：一键清缓存
@@ -285,7 +285,7 @@ fun SystemScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("清理缓存", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                        Text("清理缓存", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
@@ -303,7 +303,7 @@ fun SystemScreen(
             iOSButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onOpenGpsTest
-            ) { Text("GPS 测试", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { Text("GPS 测试", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
         }
     }
     
@@ -382,7 +382,7 @@ fun SystemScreen(
                         iOSButton(
                             modifier = Modifier.weight(1f),
                             onClick = { onClick() }
-                        ) { AutoSizeText(label, color = Color.White, style = MaterialTheme.typography.labelSmall) }
+                        ) { AutoSizeText(label, color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall) }
                     } else {
                         iOSOutlineButton(
                             modifier = Modifier.weight(1f),
@@ -409,7 +409,7 @@ fun SystemScreen(
                             handleResult(context, ShizukuUtils.executeCommand(cmd), "阿里 DNS 已开启", addLog)
                         }
                     }
-                ) { Text("阿里\nDNS", color = Color.White, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                ) { Text("阿里\nDNS", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
                 iOSButton(
                     modifier = Modifier.weight(1f),
                     onClick = {
@@ -418,7 +418,7 @@ fun SystemScreen(
                             handleResult(context, ShizukuUtils.executeCommand(cmd), "腾讯 DNS 已开启", addLog)
                         }
                     }
-                ) { Text("腾讯\nDNS", color = Color.White, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                ) { Text("腾讯\nDNS", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
                 iOSButton(
                     modifier = Modifier.weight(1f),
                     onClick = {
@@ -427,7 +427,7 @@ fun SystemScreen(
                             handleResult(context, ShizukuUtils.executeCommand(cmd), "去广告 DNS 已开启", addLog)
                         }
                     }
-                ) { Text("全局\n去广", color = Color.White, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                ) { Text("全局\n去广", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
                 iOSButton(
                     modifier = Modifier.weight(1f),
                     onClick = {
@@ -436,7 +436,7 @@ fun SystemScreen(
                             handleResult(context, ShizukuUtils.executeCommand(cmd), "默认 DNS 已恢复", addLog)
                         }
                     }
-                ) { Text("恢复\n默认", color = Color.White, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
+                ) { Text("恢复\n默认", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
             }
         }
     }
@@ -494,7 +494,7 @@ fun SystemScreen(
                         iOSButton(
                             modifier = Modifier.weight(1f),
                             onClick = { onSelect() }
-                        ) { Text(label, color = Color.White, style = MaterialTheme.typography.labelSmall) }
+                        ) { Text(label, color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelSmall) }
                     } else {
                         iOSOutlineButton(
                             modifier = Modifier.weight(1f),
@@ -514,7 +514,7 @@ fun SystemScreen(
             iOSButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onOpenBarometerTest
-            ) { Text("进入测试页面", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { Text("进入测试页面", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
         }
     }
     Spacer(modifier = Modifier.height(16.dp))
@@ -571,7 +571,7 @@ fun SystemScreen(
             iOSButton(
                 onClick = { showLockScreenOptions = true }
             ) {
-                Text("选择方案", color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text("选择方案", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -602,7 +602,7 @@ fun SystemScreen(
                             }
                         }
                     }
-                ) { Text("应用", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                ) { Text("应用", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
             }
             Spacer(modifier = Modifier.height(8.dp))
             iOSOutlineButton(
@@ -886,7 +886,7 @@ fun SystemScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("开启强制唤醒", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                        Text("开启强制唤醒", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }

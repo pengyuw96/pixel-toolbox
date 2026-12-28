@@ -144,12 +144,7 @@ fun StatusBarScreen(onBack: () -> Unit) {
                             Switch(
                                 checked = isChecked,
                                 onCheckedChange = { checkedStates[index] = it },
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = Color.White,
-                                    checkedTrackColor = iOSBlue,
-                                    uncheckedThumbColor = Color.White,
-                                    uncheckedTrackColor = iOSSeparator
-                                )
+                                colors = SwitchDefaults.colors()
                             )
                         }
                     }
@@ -159,8 +154,8 @@ fun StatusBarScreen(onBack: () -> Unit) {
 
         // Bottom Actions
         Surface(
-            color = Color.White,
-            shadowElevation = 12.dp,
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 3.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Box(
@@ -192,9 +187,9 @@ fun StatusBarScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
                     if (isSaving) {
-                        CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        CircularProgressIndicator(color = androidx.compose.material3.LocalContentColor.current, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     } else {
-                        Text("保存并立即应用", color = Color.White, fontWeight = FontWeight.SemiBold)
+                        Text("保存并立即应用", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

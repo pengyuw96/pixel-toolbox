@@ -247,12 +247,7 @@ private fun CallRecordingSettingsScreen(onBack: () -> Unit) {
                             prefs.setIgnoreAnonymousIncomingEnabled(it)
                             ignoreAnonymous = it
                         },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = Color.White,
-                            checkedTrackColor = iOSBlue,
-                            uncheckedThumbColor = Color.White,
-                            uncheckedTrackColor = iOSSeparator
-                        )
+                        colors = SwitchDefaults.colors()
                     )
                 }
             }

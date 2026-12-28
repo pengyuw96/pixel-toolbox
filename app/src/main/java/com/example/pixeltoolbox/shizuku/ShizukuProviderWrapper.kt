@@ -68,7 +68,12 @@ class ShizukuProviderWrapper : ShizukuProvider() {
                 putInt(ConfigReaderInstrumentation.KEY_SELECT_SIM_ID, subId)
             }
             val result = startInstrumentation(context, ConfigReaderInstrumentation::class.java, args, true)
-            return result?.getBundle(ConfigReaderInstrumentation.KEY_RESULT)
+            if (result?.getBoolean(ConfigReaderInstrumentation.KEY_RESULT) == true) {
+                Log.i(TAG, "Carrier configuration read completed")
+                return result
+            }
+            Log.w(TAG, "Carrier configuration read failed: ${result?.getString(ConfigReaderInstrumentation.KEY_RESULT_MSG) ?: "empty result"}")
+            return null
         }
 
         suspend fun readSimInfoList(context: Context): List<Map<String, Any>> {
@@ -116,7 +121,10 @@ class ShizukuProviderWrapper : ShizukuProvider() {
             var started = false
             try {
                 Log.d(TAG, "startInstrumentation: call with component: $name")
-                am.startInstrumentation(name, null, flags, args, watcher, connection, 0, null)
+                if (!am.startInstrumentation(name, null, flags, args, watcher, connection, 0, null)) {
+                    Log.e(TAG, "System rejected instrumentation: $name")
+                    return null
+                }
                 started = true
                 Log.i(TAG, "instrumentation started successfully")
                 if (receiveResult) {

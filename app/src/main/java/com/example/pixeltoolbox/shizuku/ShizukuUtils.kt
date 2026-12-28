@@ -140,38 +140,33 @@ object ShizukuUtils {
     /**
      * 同步读取 CarrierConfig 状态（A/B/C 组）
      */
-    fun readCarrierConfigStates(context: Context): Map<String, Boolean> {
-        val map = mutableMapOf<String, Boolean>()
-        try {
-            val subId = android.telephony.SubscriptionManager.getDefaultDataSubscriptionId()
-            val result = kotlinx.coroutines.runBlocking {
-                kotlinx.coroutines.withTimeoutOrNull(3000) {
-                    ShizukuProviderWrapper.readCarrierConfig(context, subId)
-                }
-            } ?: return map
-
-            val nrArray = result.getIntArray(android.telephony.CarrierConfigManager.KEY_CARRIER_NR_AVAILABILITIES_INT_ARRAY)
-            map["nr_5g"] = nrArray != null && nrArray.contains(1) && nrArray.contains(2)
-
-            if (Build.VERSION.SDK_INT >= 34) {
-                map["vonr"] = result.getBoolean(android.telephony.CarrierConfigManager.KEY_VONR_ENABLED_BOOL, false)
-            }
-
-            val ssrsrp = result.getIntArray(android.telephony.CarrierConfigManager.KEY_5G_NR_SSRSRP_THRESHOLDS_INT_ARRAY)
-            map["5g_signal"] = ssrsrp != null && ssrsrp.size >= 4
-
-            val nrAdv = result.getInt("nr_advanced_threshold_bandwidth_khz_int", 0)
-            map["5ga_icon"] = nrAdv == 130000
-
-            map["volte"] = result.getBoolean(android.telephony.CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL, false)
-            map["vowifi"] = result.getBoolean(android.telephony.CarrierConfigManager.KEY_CARRIER_WFC_IMS_AVAILABLE_BOOL, false)
-            map["vilte"] = result.getBoolean(android.telephony.CarrierConfigManager.KEY_CARRIER_VT_AVAILABLE_BOOL, false)
-            map["lte_4g"] = result.getBoolean("show_4g_for_lte_data_icon_bool", false)
-            map["cross_sim"] = result.getBoolean("carrier_cross_sim_ims_available_bool", false)
-            map["ut"] = result.getBoolean(android.telephony.CarrierConfigManager.KEY_CARRIER_SUPPORTS_SS_OVER_UT_BOOL, false)
-        } catch (_: Exception) {}
-        return map
+    fun readCarrierConfigStates(context: Context, subId: Int = android.telephony.SubscriptionManager.getDefaultDataSubscriptionId()): Map<String, Boolean> {
+        return try {
+            kotlinx.coroutines.runBlocking {
+                ShizukuProviderWrapper.readCarrierConfig(context, subId)?.let(::decodeCarrierStates)
+            } ?: emptyMap()
+        } catch (e: Exception) {
+            Log.w(TAG, "Carrier configuration read failed", e)
+            emptyMap()
+        }
     }
+
+    private fun decodeCarrierStates(result: Bundle): Map<String, Boolean> {
+        val keys = listOf(
+            ConfigReaderInstrumentation.KEY_5G_NR,
+            ConfigReaderInstrumentation.KEY_VONR,
+            ConfigReaderInstrumentation.KEY_5G_SIGNAL,
+            ConfigReaderInstrumentation.KEY_5GA_ICON,
+            ConfigReaderInstrumentation.KEY_VOLTE,
+            ConfigReaderInstrumentation.KEY_VOWIFI,
+            ConfigReaderInstrumentation.KEY_VILTE,
+            ConfigReaderInstrumentation.KEY_LTE_4G,
+            ConfigReaderInstrumentation.KEY_CROSS_SIM,
+            ConfigReaderInstrumentation.KEY_UT
+        )
+        return keys.filter { result.containsKey(it) }.associateWith { result.getBoolean(it) }
+    }
+
 
     /**
      * 读取 D 组基带 setprop 状态
@@ -208,66 +203,13 @@ object ShizukuUtils {
 
         GlobalScope.launch {
             try {
-                val keys = arrayOf(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL,
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_WFC_IMS_AVAILABLE_BOOL,
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_VT_AVAILABLE_BOOL,
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_NR_AVAILABILITIES_INT_ARRAY,
-                    android.telephony.CarrierConfigManager.KEY_5G_NR_SSRSRP_THRESHOLDS_INT_ARRAY,
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_SUPPORTS_SS_OVER_UT_BOOL,
-                    "nr_advanced_threshold_bandwidth_khz_int",
-                    "show_4g_for_lte_data_icon_bool",
-                    "carrier_cross_sim_ims_available_bool",
-                )
-                if (android.os.Build.VERSION.SDK_INT >= 34) {
-                    keys.plus(android.telephony.CarrierConfigManager.KEY_VONR_ENABLED_BOOL)
-                }
-
                 val result = ShizukuProviderWrapper.readCarrierConfig(context, subId)
                 if (result == null) {
                     onResult(null, "读取结果为空")
                     return@launch
                 }
 
-                val map = mutableMapOf<String, Boolean>()
-
-                // 5G Network
-                val nrArray: IntArray? = result.getIntArray(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_NR_AVAILABILITIES_INT_ARRAY
-                )
-                map["nr_5g"] = nrArray != null && nrArray.contains(1) && nrArray.contains(2)
-
-                if (android.os.Build.VERSION.SDK_INT >= 34) {
-                    map["vonr"] = result.getBoolean(
-                        android.telephony.CarrierConfigManager.KEY_VONR_ENABLED_BOOL, false
-                    )
-                }
-
-                val ssrsrp: IntArray? = result.getIntArray(
-                    android.telephony.CarrierConfigManager.KEY_5G_NR_SSRSRP_THRESHOLDS_INT_ARRAY
-                )
-                map["5g_signal"] = ssrsrp != null && ssrsrp.size >= 4
-
-                val nrAdv: Int = result.getInt("nr_advanced_threshold_bandwidth_khz_int", 0)
-                map["5ga_icon"] = nrAdv == 130000
-
-                // Voice
-                map["volte"] = result.getBoolean(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL, false
-                )
-                map["vowifi"] = result.getBoolean(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_WFC_IMS_AVAILABLE_BOOL, false
-                )
-                map["vilte"] = result.getBoolean(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_VT_AVAILABLE_BOOL, false
-                )
-
-                // Display & Auxiliary
-                map["lte_4g"] = result.getBoolean("show_4g_for_lte_data_icon_bool", false)
-                map["cross_sim"] = result.getBoolean("carrier_cross_sim_ims_available_bool", false)
-                map["ut"] = result.getBoolean(
-                    android.telephony.CarrierConfigManager.KEY_CARRIER_SUPPORTS_SS_OVER_UT_BOOL, false
-                )
+                val map = decodeCarrierStates(result)
 
                 if (map.isEmpty()) {
                     onResult(null, "读取结果解析为空")

@@ -20,8 +20,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.MANAGE_ONGOING_CALLS"/>
-    <permission android:name="com.example.pixeltoolbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
-    <uses-permission android:name="com.example.pixeltoolbox.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
@@ -32,9 +32,9 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <provider android:authorities="com.example.pixeltoolbox.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:name=".shizuku.ShizukuProviderWrapper" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+        <provider android:authorities="${applicationId}.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:name=".shizuku.ShizukuProviderWrapper" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
 
-        <provider android:authorities="com.example.pixeltoolbox.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+        <provider android:authorities="${applicationId}.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
             <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
@@ -132,15 +132,15 @@
     </application>
 
     <instrumentation
-        android:name=".shizuku.ImsModifier"
+        android:name="com.example.pixeltoolbox.shizuku.ImsModifier"
         android:label="IMS Configurator"
         android:targetPackage="${applicationId}" />
     <instrumentation
-        android:name=".shizuku.ConfigReaderInstrumentation"
+        android:name="com.example.pixeltoolbox.shizuku.ConfigReaderInstrumentation"
         android:label="Config Reader"
         android:targetPackage="${applicationId}" />
     <instrumentation
-        android:name=".shizuku.BrokerInstrumentation"
+        android:name="com.example.pixeltoolbox.shizuku.BrokerInstrumentation"
         android:label="BrokerInstrumentation"
         android:targetPackage="${applicationId}" />
 </manifest>

@@ -21,3 +21,8 @@ reference-rtmon/
 *.apk
 *.aab
 temp/
+# Local build and device test artifacts
+.local-android/
+**/local.properties
+*.log
+*.apks

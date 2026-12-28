@@ -110,7 +110,7 @@ class BrokerInstrumentation : Instrumentation() {
             result.putString(ImsModifier.BUNDLE_RESULT_MSG, t.message ?: t.javaClass.simpleName)
         } finally {
             if (delegated) {
-                runCatching { am.stopDelegateShellPermissionIdentity() }
+                runCatching { ShellDelegate.stop(am) }
                     .onFailure { Log.w(TAG, "stop delegate shell identity failed", it) }
             }
         }

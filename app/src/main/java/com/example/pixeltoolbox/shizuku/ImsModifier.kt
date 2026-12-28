@@ -270,6 +270,7 @@ class ImsModifier : Instrumentation() {
         val am = IActivityManager.Stub.asInterface(ShizukuBinderWrapper(binder))
         Log.i(TAG, "starting shell permission delegation")
         am.startDelegateShellPermissionIdentity(Os.getuid(), null)
+        var primaryFailure: Throwable? = null
         try {
             val cm = context.getSystemService(CarrierConfigManager::class.java)
             val sm = context.getSystemService(SubscriptionManager::class.java)
@@ -306,9 +307,17 @@ class ImsModifier : Instrumentation() {
                     applyCarrierTestMccOverride(subId, countryMccOverride, countryMncHint)
                 }
             }
+        } catch (failure: Throwable) {
+            primaryFailure = failure
+            throw failure
         } finally {
-            am.stopDelegateShellPermissionIdentity()
-            Log.i(TAG, "stopped shell permission delegation")
+            try {
+                ShellDelegate.stop(am)
+            } catch (cleanup: Throwable) {
+                Log.e(TAG, "Shell permission cleanup failed", cleanup)
+                if (primaryFailure == null) throw cleanup
+                primaryFailure.addSuppressed(cleanup)
+            }
         }
     }
 

@@ -1,3 +1,32 @@
+# Pixel Toolbox · Android 17 / Material 3
+
+这是 [Pixel Toolbox](https://github.com/abc1812645224-alt/pixel-toolbox) 的非官方公开 Fork，基于上游提交 `2f81303e4828a3d88bbc8d17dd854cd10c5ebbd2`，保留原作者版权与 GPL-3.0 许可证。
+
+## Android 17 Material 3 版本
+
+- 适配 Android 17 上按 UID 释放临时 Shell 权限的接口，兼容旧系统的无参接口。
+- 修复独立包名下 instrumentation 类名解析及配置读取、回显问题。
+- Material 3 风格、跟随系统深浅色和动态取色。
+- 独立应用 ID：`com.example.pixeltoolbox.m3`，可与上游应用并存。
+
+### 安装与注意事项
+
+在 Releases 下载 `PixelToolbox-1.1.7-A17-M3-fix2.apk` 并核对 SHA-256。此 APK 为签名的本地 debug 测试构建，并非上游官方发布；debug 签名不适合作为长期生产分发签名，请勿依赖它进行信任校验，也不要安装不明来源的替代 APK。与不同证书的同包名构建无法直接覆盖安装。后续发布应使用安全保管、稳定的专用签名密钥。
+
+安装后由用户自行启动并授权 Shizuku。不要同时用多个 IMS 工具自动写入运营商配置。注入可能短暂切换飞行模式、影响网络和通话；部分底层选项是否可用取决于系统、SELinux、运营商及调制解调器。请在明确选择要修改的选项后自行操作，勿盲目重置。此版本已在 Pixel 10 Pro（Android 17/API 37）实机验证冷启动、Shizuku 组件注册、配置读取与回显协议；并未完成所有运营商/基带写入功能的逐项硬件验证。
+
+### 从源码构建
+
+需要 JDK 17 或 21、Android SDK Platform 34（含 Build Tools）、网络访问 Google Maven、Maven Central、Gradle Plugin Portal 和 JitPack。配置 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 或在本机生成不纳入 Git 的 `local.properties`：
+
+```bash
+./gradlew assembleDebug
+```
+
+Windows 使用 `gradlew.bat assembleDebug`。输出：`app/build/outputs/apk/debug/app-debug.apk`。构建使用本机 Android debug keystore，不会与发布 APK 字节级一致。本次验证使用 JDK 21、Gradle 8.13、AGP 8.2.0；仓库保留上游 Gradle Wrapper 配置。不要将本机 keystore 和密码提交到仓库；上游内置且早已公开的 app-clone 测试用资源证书与本地 APK 签名密钥无关。
+
+## 原项目介绍
+
 
 # 像素工具箱（Pixel Toolbox）
 

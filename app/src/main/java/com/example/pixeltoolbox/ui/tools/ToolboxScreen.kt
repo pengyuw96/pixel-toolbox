@@ -194,7 +194,7 @@ fun ToolboxScreen(
                             setTerminalInput("")
                         }
                     }
-                ) { Text("执行", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                ) { Text("执行", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
@@ -261,7 +261,7 @@ fun QqGroupCard() {
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = iOSBlue)
             ) {
-                Text("一键加群", color = Color.White, fontWeight = FontWeight.Bold)
+                Text("一键加群", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.Bold)
             }
         }
     }

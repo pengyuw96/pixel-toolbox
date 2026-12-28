@@ -62,8 +62,7 @@ object ConfigReaderHelper {
                 subId
             }
 
-            val getConfigMethod = cm.javaClass.getMethod("getConfig", Int::class.javaPrimitiveType)
-            val config = getConfigMethod.invoke(cm, effectiveSubId) as PersistableBundle
+            val config = cm.getConfigForSubId(effectiveSubId) ?: error("Carrier configuration unavailable")
 
             val json = JSONObject()
             val nrArray = config.getIntArray(CarrierConfigManager.KEY_CARRIER_NR_AVAILABILITIES_INT_ARRAY)

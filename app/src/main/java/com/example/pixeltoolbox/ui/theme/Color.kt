@@ -8,7 +8,9 @@
 
 package com.example.pixeltoolbox.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.surfaceColorAtElevation
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
@@ -24,73 +26,32 @@ val md_theme_dark_onPrimary = Color(0xFF003826)
 val md_theme_dark_primaryContainer = Color(0xFF005239)
 val md_theme_dark_onPrimaryContainer = Color(0xFF89F8C7)
 
-// ── iOS 27 Color Palette (Light) ──
-private val LightBlue = Color(0xFF007AFF)
-private val LightGreen = Color(0xFF34C759)
-private val LightRed = Color(0xFFFF3B30)
-private val LightOrange = Color(0xFFFF9500)
-
-private val LightLabel = Color(0xFF000000)
-private val LightSecondaryLabel = Color(0xFF3C3C43).copy(alpha = 0.6f)
-private val LightTertiaryLabel = Color(0xFF3C3C43).copy(alpha = 0.3f)
-private val LightNavUnselected = Color(0xFF555557)
-
-private val LightBackground = Color(0xFFF2F2F7)
-private val LightCardBackground = Color(0xFFFFFFFF)
-private val LightSeparator = Color(0xFF3C3C43).copy(alpha = 0.2f)
-private val LightFill = Color(0xFFF2F4F7)
-
-private val LightGlassWhite = Color.White.copy(alpha = 0.72f)
-private val LightGlassBorder = Color(0xFFE5E5EA)
-
-// ── iOS 27 Color Palette (Dark) ──
-private val DarkBlue = Color(0xFF0A84FF)
-private val DarkGreen = Color(0xFF30D158)
-private val DarkRed = Color(0xFFFF453A)
-private val DarkOrange = Color(0xFFFF9F0A)
-
-private val DarkLabel = Color.White
-private val DarkSecondaryLabel = Color(0xFFEBEBF5).copy(alpha = 0.6f)
-private val DarkTertiaryLabel = Color(0xFFEBEBF5).copy(alpha = 0.3f)
-private val DarkNavUnselected = Color(0xFF98989D)
-
-private val DarkBackground = Color(0xFF000000)
-private val DarkCardBackground = Color(0xFF1C1C1E)
-private val DarkSeparator = Color(0xFF545458).copy(alpha = 0.6f)
-private val DarkFill = Color(0xFF2C2C2E)
-
-private val DarkGlassWhite = Color.White.copy(alpha = 0.08f)
-private val DarkGlassBorder = Color(0xFF38383A)
-
-// ── Composable color getters (automatically follow system dark mode) ──
+// Aliases for existing screens. Resolve colors inside the active Material theme.
 val iOSBlue: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkBlue else LightBlue
+    @Composable get() = MaterialTheme.colorScheme.primary
 val iOSGreen: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkGreen else LightGreen
+    @Composable get() = MaterialTheme.colorScheme.tertiary
 val iOSRed: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkRed else LightRed
+    @Composable get() = MaterialTheme.colorScheme.error
 val iOSOrange: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkOrange else LightOrange
-
+    @Composable get() = MaterialTheme.colorScheme.secondary
 val iOSLabel: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkLabel else LightLabel
+    @Composable get() = MaterialTheme.colorScheme.onSurface
 val iOSSecondaryLabel: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkSecondaryLabel else LightSecondaryLabel
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 val iOSTertiaryLabel: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkTertiaryLabel else LightTertiaryLabel
+    @Composable get() = MaterialTheme.colorScheme.outline
 val iOSNavUnselected: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkNavUnselected else LightNavUnselected
-
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 val iOSBackground: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkBackground else LightBackground
+    @Composable get() = MaterialTheme.colorScheme.background
 val iOSCardBackground: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkCardBackground else LightCardBackground
+    @Composable get() = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
 val iOSSeparator: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkSeparator else LightSeparator
+    @Composable get() = MaterialTheme.colorScheme.outlineVariant
 val iOSFill: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkFill else LightFill
-
+    @Composable get() = MaterialTheme.colorScheme.surfaceVariant
 val iOSGlassWhite: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkGlassWhite else LightGlassWhite
+    @Composable get() = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
 val iOSGlassBorder: Color
-    @Composable get() = if (isSystemInDarkTheme()) DarkGlassBorder else LightGlassBorder
+    @Composable get() = MaterialTheme.colorScheme.outlineVariant

@@ -140,7 +140,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                             }
                         }
                     ) {
-                        AutoSizeText(label, fontWeight = FontWeight.SemiBold, color = Color.White)
+                        AutoSizeText(label, fontWeight = FontWeight.SemiBold, color = androidx.compose.material3.LocalContentColor.current)
                     }
                 }
             }
@@ -154,7 +154,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                 onClick = {
                     context.startActivity(Intent(context, com.example.pixeltoolbox.ui.custom.BatteryActivity::class.java))
                 }
-            ) { AutoSizeText("充电控制页面", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("充电控制页面", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -167,7 +167,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                     apkPickerLauncher.launch("application/vnd.android.package-archive")
                 }
             ) {
-                AutoSizeText("选择 APK 文件并强行安装", color = Color.White, fontWeight = FontWeight.SemiBold)
+                AutoSizeText("选择 APK 文件并强行安装", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold)
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -182,7 +182,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                     }
                     context.startActivity(intent)
                 }
-            ) { AutoSizeText("提取已安装应用 APK", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("提取已安装应用 APK", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -193,7 +193,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                 onClick = {
                     context.startActivity(Intent(context, com.example.pixeltoolbox.ui.custom.AppListActivity::class.java))
                 }
-            ) { AutoSizeText("极客冰箱", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("极客冰箱", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -202,7 +202,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
             iOSButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onOpenBootManager
-            ) { AutoSizeText("自启管理", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("自启管理", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -234,7 +234,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                         !isXmsfInstalled -> "一键安装统一推送服务并托管"
                         else -> "开启统一推送服务"
                     },
-                    color = Color.White,
+                    color = androidx.compose.material3.LocalContentColor.current,
                     fontWeight = FontWeight.SemiBold
                 )
             }
@@ -314,10 +314,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                                             }
                                         }
                                     },
-                                    colors = SwitchDefaults.colors(
-                                        checkedThumbColor = Color.White,
-                                        checkedTrackColor = iOSBlue
-                                    )
+                                    colors = SwitchDefaults.colors()
                                 )
                             }
 
@@ -454,7 +451,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                                         }
                                     }
                                 ) {
-                                    Text(if (isPushProcessing) "开启中..." else "开启托管", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                                    Text(if (isPushProcessing) "开启中..." else "开启托管", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelLarge)
                                 }
                             }
 
@@ -475,7 +472,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                 onClick = {
                     context.startActivity(Intent(context, com.example.pixeltoolbox.ui.custom.WifiFixActivity::class.java))
                 }
-            ) { AutoSizeText("去除 WiFi 感叹号", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("去除 WiFi 感叹号", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -486,7 +483,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                 onClick = {
                     context.startActivity(Intent(context, com.example.pixeltoolbox.ui.custom.StatusBarActivity::class.java))
                 }
-            ) { AutoSizeText("状态栏净化", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("状态栏净化", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -553,7 +550,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                             Toast.makeText(context, "游戏模式已开启\n建议手动打开免打扰模式以获得最佳体验", Toast.LENGTH_LONG).show()
                         }
                     }
-                ) { AutoSizeText("游戏模式", color = Color.White, style = MaterialTheme.typography.labelLarge) }
+                ) { AutoSizeText("游戏模式", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelLarge) }
 
                 iOSButton(
                     modifier = Modifier.weight(1f),
@@ -599,7 +596,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                             Toast.makeText(context, "游戏模式已取消", Toast.LENGTH_SHORT).show()
                         }
                     }
-                ) { AutoSizeText("取消游戏模式", color = Color.White, style = MaterialTheme.typography.labelLarge) }
+                ) { AutoSizeText("取消游戏模式", color = androidx.compose.material3.LocalContentColor.current, style = MaterialTheme.typography.labelLarge) }
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -611,7 +608,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                 onClick = {
                     context.startActivity(Intent(context, com.example.pixeltoolbox.ui.geektools.AppCloneActivity::class.java))
                 }
-            ) { AutoSizeText("应用分身", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("应用分身", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -634,7 +631,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                             }
                         }
                     }
-                ) { AutoSizeText("一键修复时间", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                ) { AutoSizeText("一键修复时间", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
                 
                 iOSOutlineButton(
                     modifier = Modifier.weight(1f),
@@ -676,7 +673,7 @@ fun GeekToolsCard(context: Context, textColor: Color, addLog: (String) -> Unit, 
                         Toast.makeText(context, "当前系统桌面不支持添加快捷方式", Toast.LENGTH_SHORT).show()
                     }
                 }
-            ) { AutoSizeText("创建桌面快捷方式", color = Color.White, fontWeight = FontWeight.SemiBold) }
+            ) { AutoSizeText("创建桌面快捷方式", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.SemiBold) }
 
             Spacer(modifier = Modifier.height(24.dp))
 

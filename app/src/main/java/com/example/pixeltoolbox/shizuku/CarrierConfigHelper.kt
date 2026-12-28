@@ -195,7 +195,7 @@ object CarrierConfigHelper {
                 System.exit(0)
             } finally {
                 try {
-                    am.javaClass.getDeclaredMethod("stopDelegateShellPermissionIdentity").invoke(am)
+                    ShellDelegate.stop(am)
                 } catch (_: Exception) {}
             }
         } catch (e: Throwable) {

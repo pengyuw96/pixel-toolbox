@@ -37,50 +37,30 @@ import androidx.core.view.WindowCompat
 @Composable
 fun PixelToolboxTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+    dynamicColor: Boolean = true,
     windowWidthSizeClass: WindowWidthSizeClass = WindowWidthSizeClass.Compact,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) {
-        darkColorScheme(
-            primary = Color(0xFF0A84FF),
-            onPrimary = Color.White,
-            primaryContainer = Color(0xFF1A3448),
-            onPrimaryContainer = Color(0xFFD6E4FF),
-            secondary = Color(0xFF30D158),
-            onSecondary = Color.Black,
-            background = Color(0xFF000000),
-            onBackground = Color.White,
-            surface = Color(0xFF1C1C1E),
-            onSurface = Color.White,
-            surfaceVariant = Color(0xFF2C2C2E),
-            onSurfaceVariant = Color(0xFFEBEBF5).copy(alpha = 0.6f),
-            outline = Color(0xFF545458).copy(alpha = 0.6f),
-        )
-    } else {
-        lightColorScheme(
-            primary = iOSBlue,
-            onPrimary = Color.White,
-            primaryContainer = iOSBlue.copy(alpha = 0.12f),
-            onPrimaryContainer = iOSBlue,
-            secondary = iOSGreen,
-            onSecondary = Color.White,
-            background = iOSBackground,
-            onBackground = iOSLabel,
-            surface = iOSCardBackground,
-            onSurface = iOSLabel,
-            surfaceVariant = iOSBackground,
-            onSurfaceVariant = iOSSecondaryLabel,
-            outline = iOSSeparator,
-        )
-    }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= 31 && darkTheme ->
+            androidx.compose.material3.dynamicDarkColorScheme(context)
+        dynamicColor && Build.VERSION.SDK_INT >= 31 ->
+            androidx.compose.material3.dynamicLightColorScheme(context)
+        darkTheme -> darkColorScheme()
+        else -> lightColorScheme()
+    }
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
             window.statusBarColor = colorScheme.background.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+            window.navigationBarColor = colorScheme.surface.toArgb()
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !darkTheme
+                isAppearanceLightNavigationBars = !darkTheme
+            }
         }
     }
 

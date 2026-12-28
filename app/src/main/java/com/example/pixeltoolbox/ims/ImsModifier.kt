@@ -170,7 +170,7 @@ object ImsModifier {
             // ───── 清理：stopDelegateShellPermissionIdentity ─────
             if (am != null) {
                 try {
-                    am.javaClass.getDeclaredMethod("stopDelegateShellPermissionIdentity").invoke(am)
+                    com.example.pixeltoolbox.shizuku.ShellDelegate.stop(am)
                 } catch (_: Throwable) {}
             }
         }
