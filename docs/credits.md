@@ -1,6 +1,11 @@
 
 # 致谢与参考项目
 
+## 原项目致谢与版权 / Upstream attribution
+
+感谢原始 Pixel Toolbox 作者 [abc1812645224-alt](https://github.com/abc1812645224-alt) 及上游项目全体贡献者：[Pixel Toolbox 源码](https://github.com/abc1812645224-alt/pixel-toolbox)，原项目许可为 **GNU GPL-3.0**。本仓库是非官方 Fork，基于上游提交 `2f81303e4828a3d88bbc8d17dd854cd10c5ebbd2`，仅维护本 Fork 的 Android 17 兼容、Material 3 及相关修改。原作者和各贡献者的版权声明不变；本 Fork 的修改同样按 [GNU GPL-3.0](../LICENSE) 公开。以下第三方组件仍遵守各自许可证，保留完整版权与致谢。
+
+
 本项目在开发过程中参考、借鉴并集成了以下开源项目。衷心感谢所有开源作者与社区贡献者。
 
 ## 直接参考与集成项目

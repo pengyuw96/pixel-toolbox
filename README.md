@@ -2,6 +2,8 @@
 
 这是 [Pixel Toolbox](https://github.com/abc1812645224-alt/pixel-toolbox) 的非官方公开 Fork，基于上游提交 `2f81303e4828a3d88bbc8d17dd854cd10c5ebbd2`，保留原作者版权与 GPL-3.0 许可证。
 
+**原项目作者与许可证：** 感谢 [abc1812645224-alt](https://github.com/abc1812645224-alt) 及 [Pixel Toolbox 上游项目](https://github.com/abc1812645224-alt/pixel-toolbox) 的所有贡献者。本仓库是基于上游的非官方 Fork，仅维护本 Fork 的 Android 17 兼容与 Material 3 等修改；原项目版权不变，本 Fork 的修改按 [GNU GPL-3.0](LICENSE) 开源。第三方开源项目及素材的原版权与许可证见 [致谢与版权说明](docs/credits.md)。
+
 ## Android 17 Material 3 版本
 
 - 适配 Android 17 上按 UID 释放临时 Shell 权限的接口，兼容旧系统的无参接口。
@@ -145,6 +147,8 @@ Windows 使用 `gradlew.bat assembleDebug`。输出：`app/build/outputs/apk/deb
 使用全部功能前，请在手机上 **安装并激活 Shizuku**。Shizuku 可通过无线调试或电脑连接激活，具体方式请参考其官网文档。
 
 ## 致谢与参考项目
+
+- **Pixel Toolbox 原项目**：感谢 [abc1812645224-alt](https://github.com/abc1812645224-alt) 及上游所有贡献者；[源代码](https://github.com/abc1812645224-alt/pixel-toolbox)，GNU GPL-3.0。本非官方 Fork 保留原项目作者署名与版权。
 
 本项目在开发过程中参考并借鉴了以下开源项目及其作者的实现：
 
