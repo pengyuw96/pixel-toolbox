@@ -37,4 +37,4 @@
 
 ## 素材与资源
 - `app/src/main/assets/earth_texture.jpg`：GPS 测试页卫星地球 3D 视图贴图素材，版权归原作者所有，仅用于应用内功能展示。
-- `app/src/main/res/drawable/donate_qr.jpg`、`wechat_donate.jpg`：开发者收款码，版权归开发者所有。
+- 已从此 Fork 移除原开发者的个人收款码资源；原资源版权仍归原开发者所有。

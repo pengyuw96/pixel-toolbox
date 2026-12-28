@@ -11,11 +11,11 @@
 
 ### 安装与注意事项
 
-在 Releases 下载 `PixelToolbox-1.1.7-A17-M3-fix2.apk` 并核对 SHA-256。此 APK 为签名的本地 debug 测试构建，并非上游官方发布；debug 签名不适合作为长期生产分发签名，请勿依赖它进行信任校验，也不要安装不明来源的替代 APK。与不同证书的同包名构建无法直接覆盖安装。后续发布应使用安全保管、稳定的专用签名密钥。
+在 Releases 下载 `PixelToolbox-1.1.7-A17-M3-fix3.apk` 并核对 SHA-256。此 APK 为签名的本地 debug 测试构建，并非上游官方发布；debug 签名不适合作为长期生产分发签名，请勿依赖它进行信任校验，也不要安装不明来源的替代 APK。与不同证书的同包名构建无法直接覆盖安装。后续发布应使用安全保管、稳定的专用签名密钥。
 
-安装后由用户自行启动并授权 Shizuku。不要同时用多个 IMS 工具自动写入运营商配置。注入可能短暂切换飞行模式、影响网络和通话；部分底层选项是否可用取决于系统、SELinux、运营商及调制解调器。请在明确选择要修改的选项后自行操作，勿盲目重置。此版本已在 Pixel 10 Pro（Android 17/API 37）实机验证冷启动、Shizuku 组件注册、配置读取与回显协议；并未完成所有运营商/基带写入功能的逐项硬件验证。
+安装后由用户自行启动并授权 Shizuku。不要同时用多个 IMS 工具自动写入运营商配置。注入可能短暂切换飞行模式、影响网络和通话；部分底层选项是否可用取决于系统、SELinux、运营商及调制解调器。请在明确选择要修改的选项后自行操作，勿盲目重置。fix2 版本已在 Pixel 10 Pro（Android 17/API 37）实机验证冷启动、Shizuku 组件注册、配置读取与回显协议；并未完成所有运营商/基带写入功能的逐项硬件验证。
 
-### Test matrix / 实测环境
+### Test matrix / 实测环境（fix2 真机基线）
 
 | Device | Codename | OS / SDK | Build | Security patch |
 | :--- | :--- | :--- | :--- | :--- |
@@ -33,6 +33,15 @@
 **Verified:** ADB installation and cold launch on the above device; in-place upgrade preserving Shizuku authorization and data; all three instrumentation components registered; two observed successful CarrierConfig reads (82 ms and 12 ms); five simulated cleanup tests (legacy, UID, both signatures, service error, missing method).
 
 **Scope:** Other devices, builds and OS versions have not been verified. The above does not establish end-to-end operation of every carrier or baseband write function.
+
+### 当前源码 / fix3
+
+- `1.1.7-m3-fix3`（versionCode 11）：移除上游募捐入口和相关资源，保留版权署名与来源链接。
+- 在同一工具链完成 49 项构建任务；APK v2 签名校验通过，与 fix2 证书一致。
+- 静态检查确认募捐界面代码、专用二维码资源及其二进制内容不在新 APK 中。
+- fix3 未重新进行真机功能测试；上表记录的是已完成的 fix2 真机验证。
+
+APK SHA-256（fix3）：`be956a8bc84328c45f5e8fcdeae6204c4960a4e16f487fd45e9e02c8b5d227c2`
 
 ### 从源码构建
 

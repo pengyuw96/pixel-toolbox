@@ -17,7 +17,6 @@
 package com.example.pixeltoolbox.ui.tools
 
 import com.example.pixeltoolbox.BuildConfig
-import com.example.pixeltoolbox.R
 
 import java.io.File
 import java.io.FileOutputStream
@@ -77,9 +76,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -199,41 +195,15 @@ fun ToolboxScreen(
         }
     }
     Spacer(modifier = Modifier.height(16.dp))
-    DonateCard()
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            "重启手机后，部分底层功能可能会失效。请在重启后重新检查相关功能的状态。",
+            style = MaterialTheme.typography.labelLarge,
+            color = iOSSecondaryLabel
+        )
+    }
     Spacer(modifier = Modifier.height(16.dp))
     QqGroupCard()
-}
-@Composable
-fun DonateCard() {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-            Text("赞助开发者", style = MaterialTheme.typography.titleLarge, color = iOSLabel)
-            Spacer(modifier = Modifier.height(12.dp))
-            Text("如果这个小工具帮到了您，\n欢迎微信扫码赞赏支持！\n\n温馨提示：重启手机后，部分底层功能可能会失效或还原，这是正常现象，重新进入本工具再次开启即可", style = MaterialTheme.typography.labelLarge, color = iOSSecondaryLabel, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            Spacer(modifier = Modifier.height(16.dp))
-            Image(
-                painter = painterResource(id = R.drawable.wechat_donate),
-                contentDescription = "赞助二维码",
-                modifier = Modifier
-                    .size(200.dp)
-                    .clip(RoundedCornerShape(12.dp)),
-                contentScale = ContentScale.Crop
-            )
-            Spacer(modifier = Modifier.height(20.dp))
-            OutlinedButton(
-                onClick = {
-                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("http://www.coolapk.com/u/758776"))
-                    context.startActivity(intent)
-                },
-                modifier = Modifier.fillMaxWidth(0.8f),
-                shape = RoundedCornerShape(12.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, iOSBlue)
-            ) {
-                Text("关注开发者(酷安主页)", color = iOSBlue, fontWeight = FontWeight.Bold)
-            }
-        }
-    }
 }
 @Composable
 fun QqGroupCard() {

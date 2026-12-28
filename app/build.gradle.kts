@@ -13,8 +13,8 @@ android {
         applicationId = "com.example.pixeltoolbox.m3"
         minSdk = 28
         targetSdk = 34
-        versionCode = 10
-        versionName = "1.1.7-m3-fix2"
+        versionCode = 11
+        versionName = "1.1.7-m3-fix3"
 
         // ===== Call Recording (ported from ShizuCallRecorder) =====
         // scrcpy-server binary injected into assets (see app/src/main/assets/scrcpy-server)
